@@ -148,6 +148,7 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
             direction: ltr;
             text-align: right;
+            text-overflow: ellipsis;
             transition: border-color 0.2s;
         }
 
@@ -236,6 +237,85 @@
 
         .btn-calc:active {
             transform: scale(0.98);
+        }
+
+        .share-btn {
+            flex: 1;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.15s;
+        }
+
+        .share-btn:active {
+            transform: scale(0.97);
+        }
+
+        .share-wa {
+            background: #25D366;
+            color: #fff;
+        }
+
+        .share-copy {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1.5px solid var(--blue);
+            color: var(--blue);
+        }
+
+        details.rates-box {
+            margin-top: 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        details.rates-box summary {
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .rates-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .rate-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 0.8rem;
+        }
+
+        .rate-item code {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            color: var(--text-main);
+            min-width: 34px;
+        }
+
+        .rate-item input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            direction: ltr;
+            outline: none;
         }
 
         .results-card {
@@ -368,6 +448,14 @@
         </div>
     </div>
 
+    <div class="form-group">
+        <label id="t_batteryType">بیٹری کی قسم:</label>
+        <select class="form-control" id="batteryType">
+            <option value="0.5" selected id="t_batLead">لیڈ ایسڈ (50% DoD)</option>
+            <option value="0.85" id="t_batLithium">لتھیم (85% DoD)</option>
+        </select>
+    </div>
+
     <div class="grid-2">
         <div>
             <label id="t_sunHours">اوسط دھوپ (گھنٹے):</label>
@@ -419,23 +507,21 @@
                 <span class="hint" id="t_acInvFanHint">فی پنکھا 35 واٹ</span>
             </div>
         </div>
-        <div class="grid-2">
-            <div>
-                <label id="t_acFridge">فریج / ریفریجریٹر:</label>
-                <select class="form-control" id="acFridge">
-                    <option value="0" id="t_noFridge">نہیں ہے (0 W)</option>
-                    <option value="150" selected>Inverter Fridge (150 W)</option>
-                    <option value="250">Normal Fridge (250 W)</option>
-                </select>
-            </div>
-            <div>
-                <label id="t_acInverterAC">انورٹر AC (تعداد):</label>
-                <select class="form-control" id="acUnit">
-                    <option value="0" selected id="t_noAC">نہیں ہے (0 W)</option>
-                    <option value="900">1 Ton Inverter AC (~900 W)</option>
-                    <option value="1300">1.5 Ton Inverter AC (~1300 W)</option>
-                </select>
-            </div>
+        <div class="form-group">
+            <label id="t_acFridge">فریج / ریفریجریٹر:</label>
+            <select class="form-control" id="acFridge">
+                <option value="0" id="t_noFridge">نہیں ہے (0 W)</option>
+                <option value="150" selected>Inverter Fridge · 150W</option>
+                <option value="250">Normal Fridge · 250W</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label id="t_acInverterAC">انورٹر AC (تعداد):</label>
+            <select class="form-control" id="acUnit">
+                <option value="0" selected id="t_noAC">نہیں ہے (0 W)</option>
+                <option value="900">1 Ton Inverter AC · 900W</option>
+                <option value="1300">1.5 Ton Inverter AC · 1300W</option>
+            </select>
         </div>
         <div class="form-group">
             <label id="t_acExtra">دیگر AC لوڈ (ٹی وی/لائٹس W):</label>
@@ -443,6 +529,56 @@
             <span class="hint" id="t_acLossHint">+12% انورٹر کنورژن لاس شامل ہوگا</span>
         </div>
     </div>
+
+    <div class="section-header" id="t_secCost">💰 3. قیمت اور بچت کی ترتیب</div>
+    <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;"><span id="t_curNote">نیچے دی گئی قیمتیں اس کرنسی میں ہیں:</span> <b id="curNoteCode" style="color: var(--text-main); font-family: 'Plus Jakarta Sans', sans-serif;">PKR (Rs)</b></div>
+    <div class="grid-2">
+        <div>
+            <label id="t_currencyLabel">کرنسی:</label>
+            <select class="form-control" id="currencySelect">
+                <option value="PKR" selected>PKR — Rs · Pakistan</option>
+                <option value="INR">INR — ₹ · India</option>
+                <option value="BDT">BDT — ৳ · Bangladesh</option>
+                <option value="USD">USD — $ · USA</option>
+                <option value="EUR">EUR — € · Europe</option>
+                <option value="GBP">GBP — £ · UK</option>
+                <option value="AED">AED — د.إ · UAE</option>
+                <option value="SAR">SAR — ﷼ · Saudi Arabia</option>
+                <option value="TRY">TRY — ₺ · Türkiye</option>
+                <option value="BRL">BRL — R$ · Brazil</option>
+                <option value="MXN">MXN — MX$ · Mexico</option>
+                <option value="IDR">IDR — Rp · Indonesia</option>
+                <option value="NGN">NGN — ₦ · Nigeria</option>
+                <option value="ZAR">ZAR — R · South Africa</option>
+                <option value="AUD">AUD — A$ · Australia</option>
+                <option value="CAD">CAD — C$ · Canada</option>
+            </select>
+        </div>
+        <div>
+            <label id="t_priceWapda">واپڈا / گرڈ ریٹ (فی یونٹ):</label>
+            <input type="number" id="priceWapda" value="35" min="0" step="any">
+        </div>
+    </div>
+    <div class="grid-2">
+        <div>
+            <label id="t_pricePanelW">پینل قیمت (فی واٹ):</label>
+            <input type="number" id="pricePanelW" value="32" min="0" step="any">
+        </div>
+        <div>
+            <label id="t_priceBattery">بیٹری قیمت (فی بیٹری):</label>
+            <input type="number" id="priceBattery" value="45000" min="0" step="any">
+        </div>
+    </div>
+    <div class="form-group">
+        <label id="t_priceInverter">انورٹر قیمت (فی kVA):</label>
+        <input type="number" id="priceInverter" value="30000" min="0" step="any">
+    </div>
+    <span class="hint" id="t_priceHint">قیمتیں اندازاً ہیں — اپنی کرنسی اور مارکیٹ کے حساب سے بدل سکتے ہیں</span>
+    <details class="rates-box">
+        <summary id="t_ratesTitle">ایکسچینج ریٹ (1 PKR =)</summary>
+        <div class="rates-grid" id="ratesGrid"></div>
+        <span class="hint" id="t_ratesHint">ریٹ اندازاً ہیں — بدل سکتے ہیں، انٹرنیٹ کے بغیر بھی کام کرتے ہیں</span>
+    </details>
 
     <button class="btn-calc" id="t_btnCalc">مکمل حساب لگائیں</button>
 
@@ -462,12 +598,29 @@
             <div class="res-row"><span id="t_resBackup">متوقع بیٹری بیک اپ ٹائم:</span> <span class="badge-green" id="outBackup">0 hrs</span></div>
             <div style="margin-top: 10px; font-size: 0.85rem; line-height: 1.6;" id="outStatus"></div>
         </div>
+
+        <div class="res-block">
+            <div class="res-title" id="t_resCostTitle">💰 لاگت اور بچت</div>
+            <div class="res-row"><span id="t_resInverterSize">تجویز کردہ انورٹر:</span> <span class="badge-blue" id="outInverterSize">—</span></div>
+            <div class="res-row"><span id="t_resMppt">MPPT کنٹرولر:</span> <span class="badge-blue" id="outMppt">—</span></div>
+            <div class="res-row"><span id="t_resPanelCost">پینلز کی لاگت:</span> <span class="badge-green" id="outPanelCost">—</span></div>
+            <div class="res-row"><span id="t_resBatteryCost">بیٹریوں کی لاگت:</span> <span class="badge-green" id="outBatteryCost">—</span></div>
+            <div class="res-row"><span id="t_resInverterCost">انورٹر کی لاگت:</span> <span class="badge-green" id="outInverterCost">—</span></div>
+            <div class="res-row"><span id="t_resTotalCost">کل تخمینہ لاگت:</span> <span class="badge-orange" id="outTotalCost">—</span></div>
+            <div class="res-row"><span id="t_resMonthlySaving">ماہانہ بل کی بچت:</span> <span class="badge-green" id="outMonthlySaving">—</span></div>
+            <div class="res-row"><span id="t_resPayback">لاگت واپسی (Payback):</span> <span class="badge-green" id="outPayback">—</span></div>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 14px;">
+        <button type="button" class="share-btn share-wa" id="btnShareWA">📤 WhatsApp پر شیئر کریں</button>
+        <button type="button" class="share-btn share-copy" id="btnCopy">📋 نتیجہ کاپی کریں</button>
     </div>
 <!-- Silkyline Studio Footer -->
 <div style="text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px solid #334155; font-size: 0.8rem; color: #94a3b8; font-family: 'Plus Jakarta Sans', sans-serif; direction: ltr; line-height: 1.9;">
     Crafted with ⚡ by <strong style="color: #10b981; letter-spacing: 0.5px;">Silkyline Studio</strong><br>
     <strong style="color: #f8fafc;">SILKYLINEAI Studio</strong><br>
-    SolarVolt Pro &mdash; by SILKYLINEAI Studio<br>
+    SolarVolt Pro v1.2 &mdash; by SILKYLINEAI Studio<br>
     <a href="privacy-policy.html" style="color: #34d399;">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms-of-service.html" style="color: #34d399;">Terms of Service</a> &nbsp;|&nbsp; Contact: <a href="mailto:silkylineai@gmail.com" style="color: #f8fafc;">silkylineai@gmail.com</a><br>
     &copy; 2026 SILKYLINEAI Studio. All rights reserved.
 </div>
@@ -529,7 +682,36 @@
                 heatLoss: "گرمی کا نقصان",
                 weatherLoading: "لوکیشن لی جا رہی ہے...",
                 weatherError: "لوکیشن نہیں ملی — ڈیفالٹ 25°C استعمال ہوگا",
-                manualTemp: "اپنا ٹمپریچر (°C):"
+                manualTemp: "اپنا ٹمپریچر (°C):",
+                batteryType: "بیٹری کی قسم:",
+                batLead: "لیڈ ایسڈ (50% DoD)",
+                batLithium: "لتھیم (85% DoD)",
+                secCost: "💰 3. قیمت اور بچت کی ترتیب",
+                currencyLabel: "کرنسی:",
+                curNote: "نیچے دی گئی قیمتیں اس کرنسی میں ہیں:",
+                pricePanelW: "پینل قیمت (فی واٹ):",
+                priceBattery: "بیٹری قیمت (فی بیٹری):",
+                priceInverter: "انورٹر قیمت (فی kVA):",
+                priceWapda: "واپڈا / گرڈ ریٹ (فی یونٹ):",
+                priceHint: "قیمتیں اندازاً ہیں — اپنی کرنسی اور مارکیٹ کے حساب سے بدل سکتے ہیں",
+                ratesTitle: "ایکسچینج ریٹ (1 PKR =)",
+                ratesHint: "ریٹ اندازاً ہیں — بدل سکتے ہیں، انٹرنیٹ کے بغیر بھی کام کرتے ہیں",
+                resCostTitle: "💰 لاگت اور بچت",
+                resInverterSize: "تجویز کردہ انورٹر:",
+                resMppt: "MPPT کنٹرولر:",
+                resPanelCost: "پینلز کی لاگت:",
+                resBatteryCost: "بیٹریوں کی لاگت:",
+                resInverterCost: "انورٹر کی لاگت:",
+                resTotalCost: "کل تخمینہ لاگت:",
+                resMonthlySaving: "ماہانہ بل کی بچت:",
+                resPayback: "لاگت واپسی (Payback):",
+                lossText: "لاس",
+                noInvText: "ضرورت نہیں",
+                monthsText: "ماہ",
+                yearsText: "سال",
+                shareWhatsApp: "📤 WhatsApp پر شیئر کریں",
+                shareCopy: "📋 نتیجہ کاپی کریں",
+                copiedMsg: "کاپی ہو گیا! ✅"
             },
             en: {
                 dir: "ltr",
@@ -586,7 +768,36 @@
                 heatLoss: "Heat Loss",
                 weatherLoading: "Getting location...",
                 weatherError: "Location unavailable — default 25°C will be used",
-                manualTemp: "Manual Temp (°C):"
+                manualTemp: "Manual Temp (°C):",
+                batteryType: "Battery Type:",
+                batLead: "Lead-Acid (50% DoD)",
+                batLithium: "Lithium (85% DoD)",
+                secCost: "💰 3. Price & Savings Settings",
+                currencyLabel: "Currency:",
+                curNote: "Prices below are in this currency:",
+                pricePanelW: "Panel Price (per Watt):",
+                priceBattery: "Battery Price (per battery):",
+                priceInverter: "Inverter Price (per kVA):",
+                priceWapda: "Grid Rate (per unit):",
+                priceHint: "Prices are estimates — change them to match your currency and market",
+                ratesTitle: "Exchange Rates (1 PKR =)",
+                ratesHint: "Rates are approximate — tap to edit, works offline too",
+                resCostTitle: "💰 Cost & Savings",
+                resInverterSize: "Recommended Inverter:",
+                resMppt: "MPPT Controller:",
+                resPanelCost: "Panels Cost:",
+                resBatteryCost: "Batteries Cost:",
+                resInverterCost: "Inverter Cost:",
+                resTotalCost: "Total Estimated Cost:",
+                resMonthlySaving: "Monthly Bill Saving:",
+                resPayback: "Payback Period:",
+                lossText: "Loss",
+                noInvText: "Not needed",
+                monthsText: "months",
+                yearsText: "yrs",
+                shareWhatsApp: "📤 Share on WhatsApp",
+                shareCopy: "📋 Copy Result",
+                copiedMsg: "Copied! ✅"
             },
             ar: {
                 dir: "rtl",
@@ -643,7 +854,36 @@
                 heatLoss: "فقدان الحرارة",
                 weatherLoading: "جارٍ الحصول على الموقع...",
                 weatherError: "الموقع غير متاح — سيتم استخدام 25°C الافتراضي",
-                manualTemp: "درجة حرارة يدوية (°C):"
+                manualTemp: "درجة حرارة يدوية (°C):",
+                batteryType: "نوع البطارية:",
+                batLead: "رصاص حمضي (50% DoD)",
+                batLithium: "ليثيوم (85% DoD)",
+                secCost: "💰 3. إعدادات الأسعار والتوفير",
+                currencyLabel: "العملة:",
+                curNote: "الأسعار أدناه بهذه العملة:",
+                pricePanelW: "سعر اللوح (لكل واط):",
+                priceBattery: "سعر البطارية (لكل بطارية):",
+                priceInverter: "سعر الإنفرتر (لكل kVA):",
+                priceWapda: "سعر الشبكة (لكل وحدة):",
+                priceHint: "الأسعار تقديرية — عدّلها حسب عملتك وسوقك",
+                ratesTitle: "أسعار الصرف (1 PKR =)",
+                ratesHint: "الأسعار تقريبية — انقر للتعديل، وتعمل دون إنترنت",
+                resCostTitle: "💰 التكلفة والتوفير",
+                resInverterSize: "الإنفرتر الموصى به:",
+                resMppt: "وحدة تحكم MPPT:",
+                resPanelCost: "تكلفة الألواح:",
+                resBatteryCost: "تكلفة البطاريات:",
+                resInverterCost: "تكلفة الإنفرتر:",
+                resTotalCost: "إجمالي التكلفة التقديرية:",
+                resMonthlySaving: "التوفير الشهري في الفاتورة:",
+                resPayback: "فترة الاسترداد:",
+                lossText: "فاقد",
+                noInvText: "غير مطلوب",
+                monthsText: "شهر",
+                yearsText: "سنة",
+                shareWhatsApp: "📤 مشاركة عبر واتساب",
+                shareCopy: "📋 نسخ النتيجة",
+                copiedMsg: "تم النسخ! ✅"
             },
             es: {
                 dir: "ltr",
@@ -697,7 +937,39 @@
                 heatLoss: "Pérdida por Calor",
                 weatherLoading: "Obteniendo ubicación...",
                 weatherError: "Ubicación no disponible — se usará 25°C por defecto",
-                manualTemp: "Temp. Manual (°C):"
+                manualTemp: "Temp. Manual (°C):",
+                sysVolt: "Voltaje del Sistema:",
+                batterySize: "Tamaño de Batería (Ah):",
+                noBat: "Sin Batería",
+                batteryType: "Tipo de Batería:",
+                batLead: "Plomo-Ácido (50% DoD)",
+                batLithium: "Litio (85% DoD)",
+                secCost: "💰 3. Precios y Ahorro",
+                currencyLabel: "Moneda:",
+                curNote: "Los precios están en esta moneda:",
+                pricePanelW: "Precio del Panel (por vatio):",
+                priceBattery: "Precio de Batería (c/u):",
+                priceInverter: "Precio del Inversor (por kVA):",
+                priceWapda: "Tarifa de Red (por unidad):",
+                priceHint: "Precios estimados — ajústelos a su moneda y mercado",
+                ratesTitle: "Tipos de Cambio (1 PKR =)",
+                ratesHint: "Tipos aproximados — toque para editar, funciona sin internet",
+                resCostTitle: "💰 Costo y Ahorro",
+                resInverterSize: "Inversor Recomendado:",
+                resMppt: "Controlador MPPT:",
+                resPanelCost: "Costo de Paneles:",
+                resBatteryCost: "Costo de Baterías:",
+                resInverterCost: "Costo del Inversor:",
+                resTotalCost: "Costo Total Estimado:",
+                resMonthlySaving: "Ahorro Mensual:",
+                resPayback: "Retorno de Inversión:",
+                lossText: "Pérdida",
+                noInvText: "No necesario",
+                monthsText: "meses",
+                yearsText: "años",
+                shareWhatsApp: "📤 Compartir por WhatsApp",
+                shareCopy: "📋 Copiar Resultado",
+                copiedMsg: "¡Copiado! ✅"
             },
             hi: {
                 dir: "ltr",
@@ -754,7 +1026,36 @@
                 heatLoss: "गर्मी का नुकसान",
                 weatherLoading: "स्थान लिया जा रहा है...",
                 weatherError: "स्थान उपलब्ध नहीं — डिफ़ॉल्ट 25°C इस्तेमाल होगा",
-                manualTemp: "मैन्युअल तापमान (°C):"
+                manualTemp: "मैन्युअल तापमान (°C):",
+                batteryType: "बैटरी का प्रकार:",
+                batLead: "लेड-एसिड (50% DoD)",
+                batLithium: "लिथियम (85% DoD)",
+                secCost: "💰 3. कीमत और बचत सेटिंग",
+                currencyLabel: "मुद्रा:",
+                curNote: "नीचे दी गई कीमतें इस मुद्रा में हैं:",
+                pricePanelW: "पैनल कीमत (प्रति वाट):",
+                priceBattery: "बैटरी कीमत (प्रति बैटरी):",
+                priceInverter: "इन्वर्टर कीमत (प्रति kVA):",
+                priceWapda: "ग्रिड रेट (प्रति यूनिट):",
+                priceHint: "कीमतें अनुमानित हैं — अपनी मुद्रा और बाज़ार के हिसाब से बदलें",
+                ratesTitle: "विनिमय दर (1 PKR =)",
+                ratesHint: "दरें अनुमानित हैं — बदल सकते हैं, बिना इंटरनेट भी काम करती हैं",
+                resCostTitle: "💰 लागत और बचत",
+                resInverterSize: "अनुशंसित इन्वर्टर:",
+                resMppt: "MPPT कंट्रोलर:",
+                resPanelCost: "पैनल लागत:",
+                resBatteryCost: "बैटरी लागत:",
+                resInverterCost: "इन्वर्टर लागत:",
+                resTotalCost: "कुल अनुमानित लागत:",
+                resMonthlySaving: "मासिक बिल बचत:",
+                resPayback: "लागत वापसी:",
+                lossText: "लॉस",
+                noInvText: "ज़रूरत नहीं",
+                monthsText: "महीने",
+                yearsText: "साल",
+                shareWhatsApp: "📤 WhatsApp पर शेयर करें",
+                shareCopy: "📋 परिणाम कॉपी करें",
+                copiedMsg: "कॉपी हो गया! ✅"
             }
         };
 
@@ -764,6 +1065,41 @@
         let hasLiveTemp = false;
         let liveCity = '';
 
+        // Currencies: rates are "units of currency per 1 PKR" (approximate defaults, editable).
+        const CURRENCY_SYMBOLS = {
+            PKR: 'Rs', INR: '₹', BDT: '৳', USD: '$', EUR: '€', GBP: '£',
+            AED: 'د.إ', SAR: '﷼', TRY: '₺', BRL: 'R$', MXN: 'MX$',
+            IDR: 'Rp', NGN: '₦', ZAR: 'R', AUD: 'A$', CAD: 'C$'
+        };
+        const DEFAULT_RATES = {
+            PKR: 1, INR: 0.32, BDT: 0.43, USD: 0.0036, EUR: 0.0031, GBP: 0.0027,
+            AED: 0.0131, SAR: 0.0134, TRY: 0.15, BRL: 0.019, MXN: 0.061,
+            IDR: 59, NGN: 5.3, ZAR: 0.061, AUD: 0.0055, CAD: 0.005
+        };
+        const rates = {};
+        Object.keys(DEFAULT_RATES).forEach(function(k) { rates[k] = DEFAULT_RATES[k]; });
+        const COUNTRY_CURRENCY = {
+            PK: 'PKR', IN: 'INR', BD: 'BDT', US: 'USD', GB: 'GBP', AE: 'AED',
+            SA: 'SAR', TR: 'TRY', BR: 'BRL', MX: 'MXN', ID: 'IDR', NG: 'NGN',
+            ZA: 'ZAR', AU: 'AUD', CA: 'CAD', DE: 'EUR', FR: 'EUR', ES: 'EUR',
+            IT: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', IE: 'EUR', PT: 'EUR',
+            FI: 'EUR', GR: 'EUR'
+        };
+        const LOCALE_CURRENCY = {
+            'ur-PK': 'PKR', 'en-PK': 'PKR', 'hi-IN': 'INR', 'en-IN': 'INR',
+            'bn-BD': 'BDT', 'en-BD': 'BDT', 'ar-SA': 'SAR', 'ar-AE': 'AED',
+            'tr-TR': 'TRY', 'pt-BR': 'BRL', 'es-MX': 'MXN', 'id-ID': 'IDR',
+            'en-NG': 'NGN', 'en-ZA': 'ZAR', 'en-AU': 'AUD', 'en-CA': 'CAD',
+            'fr-CA': 'CAD', 'en-GB': 'GBP', 'en-US': 'USD', 'es-US': 'USD',
+            'de-DE': 'EUR', 'fr-FR': 'EUR', 'es-ES': 'EUR', 'it-IT': 'EUR', 'nl-NL': 'EUR'
+        };
+
+        let currentCurrency = 'PKR';
+        let currencyManual = false;
+        // Prices stored internally in PKR; shown/entered in the selected currency.
+        const pricesPKR = { panel: 32, battery: 45000, inverter: 30000, wapda: 35 };
+        let lastCalc = null;
+
         const langSelector = document.getElementById('langSelector');
         const panelType = document.getElementById('panelType');
         const customWattDiv = document.getElementById('customWattDiv');
@@ -771,6 +1107,15 @@
         const panelQtyInput = document.getElementById('panelQty');
         const sysVoltageSelect = document.getElementById('sysVoltage');
         const batteryAhSelect = document.getElementById('batteryAh');
+        const batteryTypeSelect = document.getElementById('batteryType');
+        const currencySelect = document.getElementById('currencySelect');
+        const pricePanelWInput = document.getElementById('pricePanelW');
+        const priceBatteryInput = document.getElementById('priceBattery');
+        const priceInverterInput = document.getElementById('priceInverter');
+        const priceWapdaInput = document.getElementById('priceWapda');
+        const ratesGrid = document.getElementById('ratesGrid');
+        const btnShareWA = document.getElementById('btnShareWA');
+        const btnCopy = document.getElementById('btnCopy');
         const sunHoursInput = document.getElementById('sunHours');
         const effSlider = document.getElementById('effSlider');
         const effInput = document.getElementById('effInput');
@@ -832,6 +1177,92 @@
             weatherInfo.innerText = msg;
         }
 
+        function curRate() { return rates[currentCurrency] || 1; }
+
+        function fmtMoney(pkr) {
+            const sym = CURRENCY_SYMBOLS[currentCurrency] || '';
+            const v = pkr * curRate();
+            let dec = 0;
+            if (v > 0 && v < 1) dec = 4;
+            else if (v < 100) dec = 2;
+            const s = v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: dec });
+            return sym + ' ' + s;
+        }
+
+        function fmtInputVal(v) {
+            if (v >= 100) return String(Math.round(v));
+            return String(parseFloat(v.toPrecision(4)));
+        }
+
+        function renderPriceInputs() {
+            const r = curRate();
+            pricePanelWInput.value = fmtInputVal(pricesPKR.panel * r);
+            priceBatteryInput.value = fmtInputVal(pricesPKR.battery * r);
+            priceInverterInput.value = fmtInputVal(pricesPKR.inverter * r);
+            priceWapdaInput.value = fmtInputVal(pricesPKR.wapda * r);
+        }
+
+        function renderRatesGrid() {
+            ratesGrid.innerHTML = '';
+            Object.keys(CURRENCY_SYMBOLS).forEach(function(code) {
+                const item = document.createElement('div');
+                item.className = 'rate-item';
+                const lab = document.createElement('code');
+                lab.innerText = code;
+                const inp = document.createElement('input');
+                inp.type = 'number';
+                inp.step = 'any';
+                inp.min = '0';
+                inp.value = String(rates[code]);
+                inp.setAttribute('data-rate-code', code);
+                if (code === 'PKR') inp.disabled = true;
+                inp.addEventListener('input', function() {
+                    const nv = parseFloat(this.value);
+                    if (!isNaN(nv) && nv > 0) {
+                        rates[code] = nv;
+                        if (code === currentCurrency) { renderPriceInputs(); }
+                        calculateAll();
+                    }
+                });
+                item.appendChild(lab);
+                item.appendChild(inp);
+                ratesGrid.appendChild(item);
+            });
+        }
+
+        function detectCurrencyFromLocale() {
+            const loc = (navigator.language || 'ur-PK');
+            if (LOCALE_CURRENCY[loc]) return LOCALE_CURRENCY[loc];
+            const base = loc.split('-')[0];
+            const baseMap = { ur: 'PKR', hi: 'INR', bn: 'BDT', ar: 'SAR', tr: 'TRY', pt: 'BRL', id: 'IDR' };
+            if (baseMap[base]) return baseMap[base];
+            return 'PKR';
+        }
+
+        function updateCurrencyNote() {
+            const el = document.getElementById('curNoteCode');
+            if (el) el.innerText = currentCurrency + ' (' + (CURRENCY_SYMBOLS[currentCurrency] || '') + ')';
+        }
+
+        function autoSetCurrency(code) {
+            if (currencyManual || !CURRENCY_SYMBOLS[code]) return;
+            currentCurrency = code;
+            currencySelect.value = code;
+            updateCurrencyNote();
+            renderPriceInputs();
+            calculateAll();
+        }
+
+        function setCurrency(code, manual) {
+            if (!CURRENCY_SYMBOLS[code]) return;
+            currentCurrency = code;
+            currencyManual = !!manual;
+            currencySelect.value = code;
+            updateCurrencyNote();
+            renderPriceInputs();
+            calculateAll();
+        }
+
         function updateLanguage() {
             const lang = langSelector.value;
             const t = translations[lang];
@@ -847,7 +1278,11 @@
                 'sec3', 'acFans', 'acFanHint', 'acInvFans', 'acInvFanHint', 'acFridge', 'noFridge', 'acInverterAC',
                 'noAC', 'acExtra', 'acLossHint', 'btnCalc', 'resProdTitle', 'resCap',
                 'resDaily', 'resMonthly', 'resLoadTitle', 'resDCLoad', 'resACLoad',
-                'resTotalLoad', 'resBackup', 'manualTemp'
+                'resTotalLoad', 'resBackup', 'manualTemp', 'batteryType', 'batLead', 'batLithium',
+                'secCost', 'currencyLabel', 'curNote', 'pricePanelW', 'priceBattery',
+                'priceInverter', 'priceWapda', 'priceHint', 'ratesTitle', 'ratesHint',
+                'resCostTitle', 'resInverterSize', 'resMppt', 'resPanelCost', 'resBatteryCost',
+                'resInverterCost', 'resTotalCost', 'resMonthlySaving', 'resPayback'
             ];
 
             ids.forEach(id => {
@@ -860,6 +1295,9 @@
             document.getElementById('btnModeBoth').innerText = t.btnModeBoth;
 
             btnWeather.innerText = t.btnWeather;
+            btnShareWA.innerText = t.shareWhatsApp;
+            btnCopy.innerText = t.shareCopy;
+            updateCurrencyNote();
             updateWeatherInfo();
 
             calculateAll();
@@ -876,6 +1314,7 @@
             const qty = parseInt(panelQtyInput.value) || 0;
             const sysVolt = parseFloat(sysVoltageSelect.value) || 12;
             const batteryAh = parseFloat(batteryAhSelect.value) || 0;
+            const dod = parseFloat(batteryTypeSelect.value) || 0.5;
             const sunHours = parseFloat(sunHoursInput.value) || 0;
             const effBase = parseFloat(effInput.value) || 75;
             const eff = Math.max(0, effBase - heatLossPct) / 100;
@@ -922,7 +1361,7 @@
             } else if (totalEffectiveLoad === 0) {
                 backupStr = "∞";
             } else {
-                const usableWh = sysVolt * batteryAh * 0.50;
+                const usableWh = sysVolt * batteryAh * dod;
                 const totalHours = usableWh / totalEffectiveLoad;
                 const h = Math.floor(totalHours);
                 const m = Math.round((totalHours - h) * 60);
@@ -934,13 +1373,57 @@
             document.getElementById('outMonthly').innerText = `${monthlykWh.toFixed(1)} kWh`;
             
             document.getElementById('outDCLoad').innerText = `${dcLoadWatts} W`;
-            document.getElementById('outACLoad').innerText = `${acEffectiveWatts} W (${acRawWatts}W + Loss)`;
+            document.getElementById('outACLoad').innerText = `${acEffectiveWatts} W (${acRawWatts}W + ${t.lossText})`;
             document.getElementById('outTotalLoad').innerText = `${totalEffectiveLoad} W`;
             document.getElementById('outBackup').innerText = backupStr;
             document.getElementById('outStatus').innerHTML = statusMsg;
+
+            // Recommended inverter size (kVA) + MPPT controller amps
+            let invKva = 0;
+            let invStr = t.noInvText;
+            if (acEffectiveWatts > 0) {
+                const reqKva = acEffectiveWatts / 0.8 / 1000;
+                const stdSizes = [1, 1.5, 2, 3, 5, 6, 8, 10];
+                invKva = stdSizes.find(function(s) { return s >= reqKva; });
+                if (invKva === undefined) invKva = Math.ceil(reqKva);
+                invStr = invKva + ' kVA';
+            }
+            const mpptStr = totalWatts > 0 ? Math.ceil(totalWatts / sysVolt) + ' A' : '—';
+
+            // Cost & savings (prices stored in PKR, shown in the selected currency)
+            const numBatteries = sysVolt / 12;
+            const panelCost = totalWatts * pricesPKR.panel;
+            const batteryCost = batteryAh > 0 ? numBatteries * pricesPKR.battery : 0;
+            const inverterCost = invKva > 0 ? invKva * pricesPKR.inverter : 0;
+            const totalCost = panelCost + batteryCost + inverterCost;
+            const monthlySaving = monthlykWh * pricesPKR.wapda;
+            let paybackStr = '—';
+            if (monthlySaving > 0 && totalCost > 0) {
+                const months = totalCost / monthlySaving;
+                const yrs = months / 12;
+                paybackStr = Math.round(months) + ' ' + t.monthsText + ' (' + yrs.toFixed(1) + ' ' + t.yearsText + ')';
+            }
+
+            document.getElementById('outInverterSize').innerText = invStr;
+            document.getElementById('outMppt').innerText = mpptStr;
+            document.getElementById('outPanelCost').innerText = fmtMoney(panelCost);
+            document.getElementById('outBatteryCost').innerText = fmtMoney(batteryCost);
+            document.getElementById('outInverterCost').innerText = fmtMoney(inverterCost);
+            document.getElementById('outTotalCost').innerText = fmtMoney(totalCost);
+            document.getElementById('outMonthlySaving').innerText = fmtMoney(monthlySaving);
+            document.getElementById('outPayback').innerText = paybackStr;
+
+            lastCalc = {
+                totalWatts: totalWatts, dailykWh: dailykWh, monthlykWh: monthlykWh,
+                dcLoadWatts: dcLoadWatts, acEffectiveWatts: acEffectiveWatts,
+                totalEffectiveLoad: totalEffectiveLoad, backupStr: backupStr,
+                invStr: invStr, mpptStr: mpptStr, panelCost: panelCost,
+                batteryCost: batteryCost, inverterCost: inverterCost,
+                totalCost: totalCost, monthlySaving: monthlySaving, paybackStr: paybackStr
+            };
         }
 
-        function fetchTemp(lat, lon, city) {
+        function fetchTemp(lat, lon, city, countryCode) {
             const t = translations[langSelector.value];
             fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`)
                 .then(function(res) { return res.json(); })
@@ -952,6 +1435,9 @@
                         hasLiveTemp = true;
                         updateWeatherInfo();
                         calculateAll();
+                        if (countryCode && COUNTRY_CURRENCY[countryCode]) {
+                            autoSetCurrency(COUNTRY_CURRENCY[countryCode]);
+                        }
                     } else {
                         weatherInfo.innerText = t.weatherError;
                     }
@@ -967,7 +1453,7 @@
                 .then(function(res) { return res.json(); })
                 .then(function(data) {
                     if (data && data.success && typeof data.latitude === 'number' && typeof data.longitude === 'number') {
-                        fetchTemp(data.latitude, data.longitude, data.city || '');
+                        fetchTemp(data.latitude, data.longitude, data.city || '', data.country_code || '');
                     } else {
                         throw new Error('ipwho.is lookup failed');
                     }
@@ -977,7 +1463,8 @@
                         .then(function(res) { return res.json(); })
                         .then(function(data) {
                             if (data && typeof data.latitude === 'number' && typeof data.longitude === 'number') {
-                                fetchTemp(data.latitude, data.longitude, data.city || '');
+                                fetchTemp(data.latitude, data.longitude, data.city || '', data.country_code || '');
+                                if (data.currency) autoSetCurrency(data.currency);
                             } else {
                                 weatherInfo.innerText = t.weatherError;
                             }
@@ -1047,7 +1534,7 @@
 
         const allInputs = [
             customWattInput, panelQtyInput, sysVoltageSelect, batteryAhSelect,
-            sunHoursInput, dcFansInput, dcLightsInput, acFansInput, acInvFansInput,
+            batteryTypeSelect, sunHoursInput, dcFansInput, dcLightsInput, acFansInput, acInvFansInput,
             acFridgeSelect, acUnitSelect, acExtraWattsInput
         ];
 
@@ -1056,7 +1543,82 @@
             el.addEventListener('change', calculateAll);
         });
 
+        function bindPriceInput(el, key) {
+            el.addEventListener('input', function() {
+                const v = parseFloat(this.value);
+                if (!isNaN(v) && v >= 0) {
+                    pricesPKR[key] = v / curRate();
+                    calculateAll();
+                }
+            });
+        }
+        bindPriceInput(pricePanelWInput, 'panel');
+        bindPriceInput(priceBatteryInput, 'battery');
+        bindPriceInput(priceInverterInput, 'inverter');
+        bindPriceInput(priceWapdaInput, 'wapda');
+
+        currencySelect.addEventListener('change', function() {
+            setCurrency(this.value, true);
+        });
+
+        function buildShareText() {
+            const t = translations[langSelector.value];
+            const c = lastCalc || {};
+            const lines = [
+                '⚡ SolarVolt Pro v1.2',
+                t.resCap + ' ' + (c.totalWatts || 0) + ' W (' + ((c.totalWatts || 0) / 1000).toFixed(2) + ' kW)',
+                t.resDaily + ' ' + (c.dailykWh || 0).toFixed(2) + ' kWh',
+                t.resMonthly + ' ' + (c.monthlykWh || 0).toFixed(1) + ' kWh',
+                t.resTotalLoad + ' ' + (c.totalEffectiveLoad || 0) + ' W',
+                t.resBackup + ' ' + (c.backupStr || ''),
+                t.resInverterSize + ' ' + (c.invStr || ''),
+                t.resTotalCost + ' ' + fmtMoney(c.totalCost || 0) + ' (' + currentCurrency + ')',
+                t.resMonthlySaving + ' ' + fmtMoney(c.monthlySaving || 0) + ' (' + currentCurrency + ')',
+                t.resPayback + ' ' + (c.paybackStr || '')
+            ];
+            return lines.join('\n');
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        btnShareWA.addEventListener('click', function() {
+            calculateAll();
+            window.open('https://wa.me/?text=' + encodeURIComponent(buildShareText()), '_blank');
+        });
+
+        btnCopy.addEventListener('click', function() {
+            calculateAll();
+            const text = buildShareText();
+            const done = function() {
+                const old = btnCopy.innerText;
+                btnCopy.innerText = translations[langSelector.value].copiedMsg;
+                setTimeout(function() { btnCopy.innerText = old; }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function() { fallbackCopy(text); done(); });
+            } else {
+                fallbackCopy(text);
+                done();
+            }
+        });
+
         btnCalc.addEventListener('click', calculateAll);
+
+        // Init: detect currency from device locale, build rates table, then first calc
+        currentCurrency = detectCurrencyFromLocale();
+        currencySelect.value = currentCurrency;
+        updateCurrencyNote();
+        renderRatesGrid();
+        renderPriceInputs();
 
         updateLanguage();
     });
